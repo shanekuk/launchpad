@@ -7,6 +7,8 @@ import type { SortOption } from "../components/SortByDistanceDropDown";
 import { useOpportunities } from "../hooks/useOpportunities";
 import { useUserLocation } from "../hooks/useUserLocation";
 import { distanceMiles } from "../lib/distance";
+import { useAuth } from "../auth/AuthProvider";
+import { useSaved } from "../saved/SavedProvider";
 import "../css/SavedPage.css";
 
 type DistanceFilter = "any" | "1" | "5" | "10" | "25";
@@ -28,11 +30,16 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
 type Pending = { kind: "distance"; value: DistanceFilter } | { kind: "sort"; value: SortOption };
 
 export default function SavedPage() {
-  // TODO (saved filter): this loads EVERY opportunity for now.
-  // Once we know how saves are stored, keep only the saved ones here, e.g.
-  //   const saved = opportunities.filter((o) => savedIds.includes(o.id));
-  // and use `saved` instead of `opportunities` below.
-  const { opportunities, isLoading, error } = useOpportunities();
+  const { opportunities: allOpportunities, isLoading: opportunitiesLoading, error } = useOpportunities();
+  const { user } = useAuth();
+  const { savedIds, loading: savedLoading, openSignIn } = useSaved();
+
+  // only the opportunities this user saved
+  const opportunities = useMemo(
+    () => allOpportunities.filter((o) => savedIds.includes(o.id)),
+    [allOpportunities, savedIds],
+  );
+  const isLoading = opportunitiesLoading || savedLoading;
 
   // Don't ask for location when the page opens; only when a distance option is picked.
   const { location, status: locationStatus, requestLocation } = useUserLocation({
@@ -107,11 +114,20 @@ export default function SavedPage() {
         />
       </div>
 
-      {!isLoading && !error && opportunities.length > 0 && (
+      {!isLoading && user && !error && opportunities.length > 0 && (
         <p className="saved-summary">{opportunities.length} saved</p>
       )}
 
-      {error ? (
+      {!isLoading && !user ? (
+        <div className="saved-empty">
+          <Bookmark size={32} />
+          <h2>Sign in to see your saved opportunities</h2>
+          <p>Save opportunities from the Opportunities or Map page, then find them here.</p>
+          <button type="button" className="saved-clear" onClick={openSignIn}>
+            Sign in
+          </button>
+        </div>
+      ) : error ? (
         <p className="saved-status-text" role="alert">{error}</p>
       ) : isLoading ? (
         <p className="saved-status-text">Loading saved opportunities…</p>
