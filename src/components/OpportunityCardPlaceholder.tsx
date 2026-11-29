@@ -2,7 +2,7 @@ import { MapPin } from "lucide-react";
 import type { Opportunity } from "../types";
 import { getCauseStyle, splitAreas } from "../utils/causes";
 import { distanceMiles, formatMiles, type LatLng } from "../lib/distance";
-
+import SaveButton from "./SaveButton";
 // Shared by the Map sidebar and the Saved page.
 // TEMP: replace with the Listings team's OpportunityCard (both pages update at once).
 
@@ -77,8 +77,17 @@ export function CardPlaceholder({
   const firstArea = splitAreas(opportunity.areas_of_interest)[0];
 
   return (
-    <button
+    // a div acting as a button, so the bookmark button can sit inside it
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => onSelect(opportunity.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(opportunity.id);
+        }
+      }}
       style={{
         display: "flex",
         gap: 14,
@@ -139,6 +148,9 @@ export function CardPlaceholder({
           </div>
         )}
       </div>
-    </button>
+      <div style={{ marginLeft: "auto", alignSelf: "flex-start" }}>
+        <SaveButton opportunityId={opportunity.id} />
+      </div>
+    </div>
   );
 }
