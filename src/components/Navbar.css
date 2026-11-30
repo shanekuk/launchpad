@@ -37,3 +37,17 @@ line-height: 20px; /* 142.857% */
 .nav-account {
   margin-left: auto;  
 }
+
+/* Placeholder for avatar icon in navbar */
+.nav-button {
+  padding: 8px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none; /* NavLink renders as a link */
+  cursor: pointer;
+}

@@ -23,11 +23,11 @@ export default function Navbar() {
       {/* Sign-in placeholder*/}
       <div className="nav-account">
         {user ? (
-          <button type="button" onClick={handleSignOut}>
+          <button type="button" className="nav-button" onClick={handleSignOut}>
             Sign Out
           </button>
         ):(
-          <NavLink to="/login">
+          <NavLink to="/login" className="nav-button">
             Sign in
           </NavLink>
         )}
