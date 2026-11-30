@@ -1,7 +1,16 @@
 import "./Navbar.css";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
 
 export default function Navbar() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await signOut();
+    navigate("/login");
+  }
+
   return (
     <nav className="navbar">
 
@@ -13,7 +22,15 @@ export default function Navbar() {
       </div>
       {/* Sign-in placeholder*/}
       <div className="nav-account">
-        <button className="nav-button">Sign in</button>
+        {user ? (
+          <button type="button" onClick={handleSignOut}>
+            Sign Out
+          </button>
+        ):(
+          <NavLink to="/login">
+            Sign in
+          </NavLink>
+        )}
       </div>
     </nav>
   );

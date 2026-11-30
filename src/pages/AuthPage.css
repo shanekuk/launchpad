@@ -45,6 +45,7 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
+/* Tab */
 .auth-tab {
     flex: 1;
     padding: 0 0 12px;
@@ -68,4 +69,81 @@
 .auth-tab.active {
     opacity: 1;
     border-bottom-color: black;
+}
+
+/* form */
+.auth-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-input {
+    width: 100%;
+    height: 50px;
+    box-sizing: border-box;
+    padding: 0 24px;
+    border: none;
+    border-radius: 999px;
+    background: rgba(120, 120, 120, 0.1);
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 20px;
+}
+
+.auth-input::placeholder {
+    color: #949494;
+}
+
+.auth-input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* error / "check your email" messages */
+.auth-message {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.auth-message-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.auth-message-notice {
+    background: white;
+    color: #334155;
+}
+
+/* buttons */
+.auth-button {
+    width: 100%;
+    height: 50px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.auth-button-primary {
+    margin-top: 12px;
+    border: none;
+    background: #0f172a;
+    color: white;
+}
+
+.auth-button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
