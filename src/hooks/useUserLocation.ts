@@ -50,7 +50,25 @@ export function useUserLocation({ requestOnMount = true } = {}) {
   }, []);
 
   useEffect(() => {
-    if (requestOnMount) requestLocation();
+    if (requestOnMount) {
+      requestLocation();
+      return;
+    }
+
+    // Not asking on open – but if the user already allowed location before,
+    // get it quietly (no browser prompt), so they aren't asked again on every visit.
+    let cancelled = false;
+    navigator.permissions
+      ?.query({ name: "geolocation" })
+      .then((permission) => {
+        if (!cancelled && permission.state === "granted") requestLocation();
+      })
+      .catch(() => {
+        // Permissions API not supported – just wait until a distance option is picked.
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [requestOnMount, requestLocation]);
 
   return { location, status, requestLocation };

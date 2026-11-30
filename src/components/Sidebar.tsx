@@ -5,6 +5,7 @@ import { getCauseStyle, splitAreas } from "../utils/causes";
 import { distanceMiles, formatMiles, type LatLng } from "../lib/distance";
 import SortControl, { type SortOption } from "./SortByDistanceDropDown";
 import { CardPlaceholder, Thumbnail } from "./OpportunityCardPlaceholder";
+import SaveButton from "./SaveButton";
 
 type Props = {
   opportunities: Opportunity[];
@@ -171,26 +172,29 @@ function DetailPlaceholder({
         </p>
       )}
 
-      <a
-        href={opportunity.link}
-        target="_blank"
-        rel="noreferrer"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 6,
-          marginTop: 8,
-          padding: "10px 18px",
-          borderRadius: 999,
-          background: "#0f172a",
-          color: "white",
-          textDecoration: "none",
-          fontSize: 14,
-          fontWeight: 500,
-        }}
-      >
-        Visit website <ExternalLink size={16} />
-      </a>
+<div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10, marginTop: 8 }}>        <a
+          href={opportunity.link}
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "10px 18px",
+            height: 40,
+            boxSizing: "border-box",
+            borderRadius: 999,
+            background: "#0f172a",
+            color: "white",
+            textDecoration: "none",
+            fontSize: 14,
+            fontWeight: 500,
+          }}
+        >
+          Visit website <ExternalLink size={16} />
+        </a>
+        <SaveButton opportunityId={opportunity.id} variant="full" />
+      </div>
     </div>
   );
 }
