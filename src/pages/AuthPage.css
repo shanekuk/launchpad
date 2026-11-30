@@ -1,5 +1,7 @@
 .auth-page {
-    min-height: 80vh;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh; /* mobile: ignores the browser's address bar */
     display: flex;
     align-items: center;
     justify-content: center;
