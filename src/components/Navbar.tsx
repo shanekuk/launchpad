@@ -1,5 +1,6 @@
 import "./Navbar.css";
 import { NavLink } from "react-router-dom";
+import {CircleUserRoundIcon} from "lucide-react";
 
 export default function Navbar() {
   return (
@@ -12,9 +13,11 @@ export default function Navbar() {
       <NavLink to="/saved" className="nav-link">Saved</NavLink>
       </div>
       {/* Sign-in placeholder*/}
-      <div className="nav-account">
-        <button className="nav-button">Sign in</button>
-      </div>
+     
+        <button className="nav-account" aria-label = "Sign in">
+        <CircleUserRoundIcon size={28} strokeWidth ={1.4}/>
+        </button>
+    
     </nav>
   );
 }
