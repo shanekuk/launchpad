@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Check } from "lucide-react";
+import "../css/SavedPage.css";
 
 interface Option<T extends string> {
   value: T;
@@ -11,6 +12,7 @@ interface FilterDropdownProps<T extends string> {
   options: Option<T>[];
   value: T;
   onChange: (value: T) => void;
+  variant?: "pill" | "text";
 }
 
 // Pill button that opens a small menu. Closes on outside click or Escape.
@@ -19,6 +21,7 @@ export default function FilterDropdown<T extends string>({
   options,
   value,
   onChange,
+  variant = "pill",
 }: FilterDropdownProps<T>) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -43,7 +46,7 @@ export default function FilterDropdown<T extends string>({
     <div className="saved-dropdown" ref={ref}>
       <button
         type="button"
-        className="saved-pill-button"
+        className={variant === "text" ? "saved-pill-button saved-text-button" : "saved-pill-button"}
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
