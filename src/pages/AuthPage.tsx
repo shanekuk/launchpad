@@ -54,7 +54,7 @@ export default function AuthPage() {
 
         // For unconfirmed emails
         if (isSignUp) {
-            setNotice("Check your email to confirm your account, then log in.")
+            setNotice(`If you don't have an account yet, we've sent a confirmation link to ${email.trim()}.`)
         }
     }
 
