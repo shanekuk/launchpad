@@ -1,0 +1,163 @@
+.opp-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 284px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 0.5px solid rgba(192, 199, 209, 0.6);
+    background: white;
+    box-shadow: 0 2px 17px -1px rgba(0, 0, 0, 0.2);
+    font-family: "DM Sans", system-ui, sans-serif;
+    text-align: left;
+}
+
+.opp-card.clickable {
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+}
+
+.opp-card.clickable:hover {
+    box-shadow: 0 4px 22px -1px rgba(0, 0, 0, 0.26);
+}
+
+.opp-card.clickable:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* photo area: image sits 6px inside the card with its own rounded corners */
+.opp-card-media {
+    position: relative;
+    padding: 6px;
+}
+
+.opp-card-image {
+    aspect-ratio: 313 / 217;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.opp-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.opp-card-image-fallback {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+/* cause tag, top left of the photo ("Nature") */
+.opp-card-cause {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4.5px 9px;
+    border-radius: 999px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 1.5px 1.5px rgba(0, 0, 0, 0.05);
+}
+
+/* bookmark, top right of the photo */
+.opp-card-save {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+}
+
+/* no photo: white circle behind the bookmark so it shows on the coloured tile */
+.opp-card-media.no-photo .opp-card-save {
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* text under the photo */
+.opp-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 14px 16px;
+}
+
+.opp-card-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.opp-card-title {
+    margin: 0;
+    overflow: hidden;
+    color: #191c20;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22.5px;
+    white-space: nowrap;
+    text-overflow: ellipsis; /* long titles get "…" */
+}
+
+.opp-card-org,
+.opp-card-when {
+    margin: 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 21px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.opp-card-org {
+    color: #4b4b4b;
+    font-weight: 500;
+}
+
+.opp-card-when {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 2px;
+    color: #a0a3a8;
+}
+
+/* status + distance + attendees row */
+.opp-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.opp-card-status {
+    margin-right: -2px; /* design has 10px after the tag, 12px between the others */
+    padding: 4.5px 9px;
+    border: 1px solid #e1e1e1;
+    border-radius: 999px;
+    color: #a2a2a2;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    box-shadow: 0 1.5px 1.5px rgba(0, 0, 0, 0.05);
+}
+
+.opp-card-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #a6a6a6;
+    font-size: 14px;
+    line-height: 21px;
+}
