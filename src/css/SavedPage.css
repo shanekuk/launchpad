@@ -1,11 +1,15 @@
 /* Saved Opportunities page. Classes are prefixed `saved-` so they don't clash with other pages. */
 
-.saved-page {
+/* The dropdown is also used on the Map sidebar, so it carries the colours too. */
+.saved-page,
+.saved-dropdown {
   --saved-navy: #1f3a93;
   --saved-text: #0f172a;
   --saved-muted: #64748b;
   --saved-border: #e2e8f0;
+}
 
+.saved-page {
   max-width: 1200px;
   margin: 0 auto;
   padding: 32px 24px 64px;
@@ -50,6 +54,18 @@
 .saved-pill-button:hover,
 .saved-pill-button[aria-expanded="true"] {
   border-color: #b8bec8;
+}
+/* Borderless version, e.g. "Sort by" next to the Map search box */
+.saved-pill-button.saved-text-button {
+  height: 32px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: #334155;
+}
+.saved-pill-button.saved-text-button:hover,
+.saved-pill-button.saved-text-button[aria-expanded="true"] {
+  color: var(--saved-text);
 }
 .saved-dropdown-menu {
   position: absolute;
