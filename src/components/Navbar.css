@@ -31,6 +31,7 @@ line-height: 20px; /* 142.857% */
 
 
 }
+
 .nav-link:hover {
   color: #373737;             
 }
@@ -45,7 +46,11 @@ line-height: 20px; /* 142.857% */
   font-weight: 700;
   
 }
-.nav-account {
+.nav-profile {
+  display: flex;
+  align-items: center;
+}
+.nav-profile {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,7 +62,19 @@ line-height: 20px; /* 142.857% */
   color: #666;
 }
 
-.nav-account:hover {
+.nav-profile:hover {
   background: #CDCDCD;
   color: #373737;
+}
+.nav-button {
+  padding: 8px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: white;
+  color: #0f172a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none; 
+  cursor: pointer;
 }

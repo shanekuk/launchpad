@@ -29,7 +29,7 @@ export default function Navbar() {
             Sign Out
           </button>
         ):<NavLink to="/login"
-            className="nav-account" aria-label = "Sign in">
+            className="nav-profile" aria-label = "Sign in">
         <CircleUserRoundIcon size={28} strokeWidth ={1.4}/>
  </NavLink>
 
