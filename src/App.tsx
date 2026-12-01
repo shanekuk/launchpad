@@ -4,6 +4,7 @@ import SavedPage from "./pages/SavedPage";
 import { Routes, Route, Outlet } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import AuthPage from "./pages/AuthPage";
+import Filters from "./filters/filters";
 
 function WithNavbar(){
   return(
@@ -24,6 +25,7 @@ function App() {
           <Route path="/saved" element={<SavedPage />} />
         </Route>
         <Route path="/login" element={<AuthPage />} />
+        <Route path="/search" element={<Filters />} />
       </Routes>
     </>
   );
