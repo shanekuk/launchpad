@@ -1,0 +1,58 @@
+.explore-page {
+  max-width: 1200px;
+  margin: 0 auto;             
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.explore-header {
+  margin-bottom: 24px;
+}
+
+.explore-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.explore-count {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.explore-detail {
+  width: 100%;
+  min-height: calc(100vh - 60px);   
+  box-sizing: border-box;
+}
+.explore-detail .opportunity-detail {
+  max-width: 800px;       
+  margin: 0 auto;        
+  height: auto;           
+  overflow: visible;
+  border: none;         
+  padding: 32px 24px;
+}
+.explore-detail .detail-actions      { order: 1; } 
+.explore-detail .detail-heading      { order: 2; }  
+.explore-detail .detail-organization { order: 3; } 
+.explore-detail .detail-tags         { order: 4; }  
+.explore-detail .detail-meta         { order: 5; }  
+.explore-detail .detail-image        { order: 6; }  
+.explore-detail .detail-about        { order: 7; }
+.explore-detail .detail-description  { order: 8; }
+.explore-detail .signup-box          { order: 9; }  
+.explore-detail .detail-image {
+  height: 320px;          
+}
+.explore-message {
+  padding: 32px 24px;
+  color: #64748b;
+}
