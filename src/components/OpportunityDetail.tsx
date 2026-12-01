@@ -1,14 +1,10 @@
 import "./OpportunityDetail.css";
-import type {Opportunity} from "../types";
-import {BookmarkIcon} from "lucide-react";
-
+import type { Opportunity } from "../types";
 import { formatWhen, STATUS_LABELS, type OpportunityExtras } from "./OpportunityCard";
 import { getCauseStyle, splitAreas } from "../utils/causes";
 import { distanceMiles, formatMiles, type LatLng } from "../lib/distance";
-import { ArrowUpRight, ChevronLeft, Clock, MapPin, User } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, Clock, MapPin } from "lucide-react";
 import SaveButton from "./SaveButton";
-
-
 type Props= {
 opportunity: Opportunity & OpportunityExtras;
 onBack: () => void;
@@ -56,11 +52,11 @@ export default function OpportunityDetail( { opportunity, onBack, userLocation }
         <SaveButton opportunityId={opportunity.id} />
       </div>
 
-      {showOrganization && (
-        <p className="detail-organization">By {opportunity.organization}</p>
-      )}
+{showOrganization && (
+  <p className="detail-organization">By {opportunity.organization}</p>
+)}
 
- {(when || status || distance || attendees !== undefined) && (
+ {(when || status || distance ) && (
         <div className="detail-meta">
           {when && (
             <span className="detail-meta-item">
@@ -75,7 +71,8 @@ export default function OpportunityDetail( { opportunity, onBack, userLocation }
           )}
         </div>
       )}
-      
+      <h3 className="detail-about">About</h3>
+
             <p className="detail-description">{opportunity.description}</p>
 
       <div className="signup-box">
