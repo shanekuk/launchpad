@@ -21,7 +21,7 @@ type Props = {
     onSelect?: (id: string) => void;
 };
 
-const STATUS_LABELS: Record<OpportunityStatus, string> = {
+export const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Open",
     closed: "Closed",
     waitlist: "Waitlist",
@@ -118,7 +118,7 @@ export default function OpportunityCard({ opportunity, userLocation, onSelect }:
         );
 }
 
-function formatWhen(iso: string) {
+export function formatWhen(iso: string) {
     const d = new Date(iso);
 
     if (Number.isNaN(d.getTime())) return null;
