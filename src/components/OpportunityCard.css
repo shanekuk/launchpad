@@ -1,5 +1,6 @@
 .opp-card {
     box-sizing: border-box;
+    height: 100%;
     width: 100%;
     min-width: 284px;
     display: flex;
@@ -89,6 +90,7 @@
 /* text under the photo */
 .opp-card-body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 10px;
     padding: 4px 14px 16px;
@@ -139,6 +141,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-top: auto;
 }
 
 .opp-card-status {

@@ -4,7 +4,6 @@ import type { Opportunity } from "../types";
 import { getCauseStyle, splitAreas } from "../utils/causes";
 import { distanceMiles, formatMiles, type LatLng } from "../lib/distance";
 import SortControl, { type SortOption } from "./SortByDistanceDropDown";
-import { CardPlaceholder, Thumbnail } from "./OpportunityCardPlaceholder";
 import OpportunityCard from "./OpportunityCard";
 import SaveButton from "./SaveButton";
 

@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Bookmark } from "lucide-react";
 import FilterDropdown from "../components/FilterDropdown";
-import { CardPlaceholder } from "../components/OpportunityCardPlaceholder";
 import LocationPrompt from "../components/LocationPrompt";
 import type { SortOption } from "../components/SortByDistanceDropDown";
 import { useOpportunities } from "../hooks/useOpportunities";
@@ -11,8 +10,10 @@ import { useAuth } from "../auth/AuthProvider";
 import { useSaved } from "../saved/SavedProvider";
 import "../css/SavedPage.css";
 import OpportunityCard from "../components/OpportunityCard";
+import { detailMockOpportunities } from "../data/detailMockOpportunities"; // TEMP
 
 type DistanceFilter = "any" | "1" | "5" | "10" | "25";
+const USE_MOCK = false; // TEMP: show mock cards instead of the real saved list
 
 const DISTANCE_OPTIONS: { value: DistanceFilter; label: string }[] = [
   { value: "any", label: "Any distance" },
@@ -37,9 +38,10 @@ export default function SavedPage() {
 
   // only the opportunities this user saved
   const opportunities = useMemo(
-    () => allOpportunities.filter((o) => savedIds.includes(o.id)),
+    () => (USE_MOCK ? detailMockOpportunities : allOpportunities.filter((o) => savedIds.includes(o.id))),
     [allOpportunities, savedIds],
   );
+
   const isLoading = opportunitiesLoading || savedLoading;
 
   // Don't ask for location when the page opens; only when a distance option is picked.
