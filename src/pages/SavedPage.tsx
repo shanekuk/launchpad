@@ -10,6 +10,7 @@ import { distanceMiles } from "../lib/distance";
 import { useAuth } from "../auth/AuthProvider";
 import { useSaved } from "../saved/SavedProvider";
 import "../css/SavedPage.css";
+import OpportunityCard from "../components/OpportunityCard";
 
 type DistanceFilter = "any" | "1" | "5" | "10" | "25";
 
@@ -149,11 +150,10 @@ export default function SavedPage() {
           {visible.map((o) => (
             <div key={o.id} className="saved-card">
               {/* same card the Map sidebar uses */}
-              <CardPlaceholder
+              <OpportunityCard
                 opportunity={o}
                 userLocation={location}
                 onSelect={openWebsite}
-                isLast
               />
             </div>
           ))}
