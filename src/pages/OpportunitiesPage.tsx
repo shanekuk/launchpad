@@ -1,7 +1,7 @@
-export default function OpportunitiesPage(){
-    return (
-    <div>
-      <h1>OpportunitiesPage</h1>
-    </div>
-  );
+import Filters from "../filters/filters";
+
+function OpportunitiesPage() {
+  return <Filters />;
 }
+
+export default OpportunitiesPage;
