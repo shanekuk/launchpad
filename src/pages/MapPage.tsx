@@ -11,7 +11,9 @@ import UserLocationDot from "../components/UserLocationDot";
 import LocateUserButton from "../components/LocateUserButton";
 import LocationPrompt from "../components/LocationPrompt";
 import type { SortOption } from "../components/SortByDistanceDropDown";
+import type { CategoryFilter } from "../components/CategoryChips";
 import { distanceMiles, type LatLng } from "../lib/distance";
+import { inCategory } from "../utils/causes";
 
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined;
 
@@ -95,13 +97,29 @@ export default function MapPage() {
   const [sortBy, setSortBy] = useState<SortOption>("default");
   const [showLocationPrompt, setShowLocationPrompt] = useState(false);
 
+  // search box + cause chips in the sidebar
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState<CategoryFilter>("all");
+
+  // what the filters let through – used by both the pins and the sidebar list
+  const filteredOpportunities = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return opportunities.filter((o) => {
+      if (category !== "all" && !inCategory(o.areas_of_interest, category)) return false;
+      if (!query) return true;
+      return [o.organization, o.description, o.areas_of_interest].some((text) =>
+        text.toLowerCase().includes(query)
+      );
+    });
+  }, [opportunities, search, category]);
+
   // the sidebar list – closest first when "Closest distance" is picked
   const sortedOpportunities = useMemo(() => {
-    if (sortBy !== "closest" || !location) return opportunities;
-    return [...opportunities].sort(
+    if (sortBy !== "closest" || !location) return filteredOpportunities;
+    return [...filteredOpportunities].sort(
       (a, b) => distanceMiles(location, a) - distanceMiles(location, b)
     );
-  }, [opportunities, sortBy, location]);
+  }, [filteredOpportunities, sortBy, location]);
 
   // picking "Closest distance" without a location opens the popup instead
   function handleSortChange(next: SortOption) {
@@ -189,7 +207,7 @@ export default function MapPage() {
             {status}
           </div>
         )}
-        {opportunities.map((opportunity) => (
+        {filteredOpportunities.map((opportunity) => (
           <OpportunityMarker
             key={opportunity.id}
             opportunity={opportunity}
@@ -210,6 +228,10 @@ export default function MapPage() {
         userLocation={location}
         sortBy={sortBy}
         onSortChange={handleSortChange}
+        search={search}
+        onSearchChange={setSearch}
+        category={category}
+        onCategoryChange={setCategory}
       />
 
       {/* NEW: crosshair button, bottom right */}

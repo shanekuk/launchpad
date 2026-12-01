@@ -1,7 +1,17 @@
 import "./Navbar.css";
-import { NavLink } from "react-router-dom";
+import {CircleUserRoundIcon} from "lucide-react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
 
 export default function Navbar() {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  async function handleSignOut() {
+    await signOut();
+    navigate("/login");
+  }
+
   return (
     <nav className="navbar">
 
@@ -11,9 +21,19 @@ export default function Navbar() {
       <NavLink to="/map" className="nav-link">Map</NavLink>
       <NavLink to="/saved" className="nav-link">Saved</NavLink>
       </div>
-      {/* Sign-in placeholder*/}
+       
+    
       <div className="nav-account">
-        <button className="nav-button">Sign in</button>
+        {user ? (
+          <button type="button" className="nav-button" onClick={handleSignOut}>
+            Sign Out
+          </button>
+        ):<NavLink to="/login"
+            className="nav-profile" aria-label = "Sign in">
+        <CircleUserRoundIcon size={28} strokeWidth ={1.4}/>
+ </NavLink>
+
+      }
       </div>
     </nav>
   );
