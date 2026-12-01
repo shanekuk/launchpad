@@ -39,8 +39,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function signUp(email: string, password: string) {
-    const { error } = await supabase.auth.signUp({ email, password });
-    return error?.message ?? null;
+    const { data, error } = await supabase.auth.signUp({ email, password });
+    if (error) return error.message;
+
+    // Since email confirmation is on, if a user tries to sign up with a registered email, we can return this message
+    if (data.user && data.user.identities?.length === 0) return "An account with this email already exists. Try logging in instead.";
+
+    return null;
   }
 
   async function signIn(email: string, password: string) {
