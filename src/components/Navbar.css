@@ -5,10 +5,13 @@ padding: 12px 23px;
 box-sizing: border-box;
 justify-content: space-between;
 align-items: center;
-border-bottom: 1px solid #CDCDCD;
-background: #FFF;
+border-bottom: 0.5px solid #E8E8E8;
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(5px);
 min-height: 60px;
 }
+
+
 .nav-logo{
   color: #000;
   font-family: Inter, sans-serif;
@@ -16,6 +19,7 @@ min-height: 60px;
   font-size: 18px;
   text-decoration: none;
 }
+
 .nav-link{
 color: #666;
 font-family: Inter, sans-serif;
@@ -24,21 +28,44 @@ font-style: normal;
 font-weight: 400;
 text-decoration: none;
 line-height: 20px; /* 142.857% */
+
+
 }
+
+.nav-link:hover {
+  color: #373737;             
+}
+
 .nav-tabs {
   display: flex;
   gap: 24px;   
 }
+
 .nav-link.active {
   color: #000;             
-  font-weight: 600;
+  font-weight: 700;
+  
+}
+.nav-profile {
+  display: flex;
+  align-items: center;
+}
+.nav-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+          
+ 
+  padding: 0;
+  border-radius: 50%;          
+  background: #F1F1F1;
+  color: #666;
 }
 
-.nav-account {
-  margin-left: auto;  
+.nav-profile:hover {
+  background: #CDCDCD;
+  color: #373737;
 }
-
-/* Placeholder for avatar icon in navbar */
 .nav-button {
   padding: 8px 16px;
   border: 1px solid #cbd5e1;
@@ -48,6 +75,6 @@ line-height: 20px; /* 142.857% */
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  text-decoration: none; /* NavLink renders as a link */
+  text-decoration: none; 
   cursor: pointer;
 }
