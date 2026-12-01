@@ -5,6 +5,7 @@ import { getCauseStyle, splitAreas } from "../utils/causes";
 import { distanceMiles, formatMiles, type LatLng } from "../lib/distance";
 import SortControl, { type SortOption } from "./SortByDistanceDropDown";
 import { CardPlaceholder, Thumbnail } from "./OpportunityCardPlaceholder";
+import OpportunityCard from "./OpportunityCard";
 import SaveButton from "./SaveButton";
 
 type Props = {
@@ -50,15 +51,16 @@ export default function Sidebar({
           <div style={{ padding: "8px 20px 4px" }}>
             <SortControl value={sortBy} onChange={onSortChange} />
           </div>
-          {opportunities.map((o, i) => (
-            <CardPlaceholder
-              key={o.id}
-              opportunity={o}
-              userLocation={userLocation}
-              onSelect={onSelect}
-              isLast={i === opportunities.length - 1}
-            />
-          ))}
+          <div style={{ display: "grid", gap: 16, padding: "4px 20px 20px" }}>
+            {opportunities.map((o) => (
+              <OpportunityCard
+                key={o.id}
+                opportunity={o}
+                userLocation={userLocation}
+                onSelect={onSelect}
+              />
+            ))}
+          </div>
         </>
       )}
     </aside>
